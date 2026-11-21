@@ -1,0 +1,193 @@
+/* =============================================
+   JS ARRAYS QUIZ — STYLESHEET
+   Colors used:
+     Lemon green : #CCFF00
+     Dark green  : #3a5a00
+     White       : #ffffff
+     Light gray  : #f4f4f4
+     Dark text   : #1a1a1a
+   ============================================= */
+
+/* --- Reset & Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Screen wrapper --- */
+.screen {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Hide a screen */
+.hidden {
+  display: none !important;
+}
+
+/* --- Card --- */
+.card {
+  background-color: #ffffff;
+  border: 3px solid #CCFF00;
+  border-radius: 16px;
+  padding: 40px 36px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 6px 6px 0px #CCFF00;
+}
+
+/* --- Headings --- */
+h1 {
+  font-size: 2rem;
+  color: #3a5a00;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* --- Subtitle / info text --- */
+.subtitle {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.info {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 28px;
+}
+
+/* --- Progress bar --- */
+.progress-bar-wrapper {
+  background-color: #e8e8e8;
+  border-radius: 20px;
+  height: 10px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #CCFF00;
+  border-radius: 20px;
+  width: 0%;
+  /* Smooth animation when width changes */
+  transition: width 0.4s ease;
+}
+
+/* --- Counter text --- */
+.counter {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+/* --- Question text --- */
+.question {
+  text-align: left;
+  margin-bottom: 20px;
+  font-size: 1.15rem;
+}
+
+/* --- Answer buttons container --- */
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* --- Individual answer button --- */
+.answer-btn {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border: 2px solid #cccccc;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.answer-btn:hover {
+  border-color: #CCFF00;
+  background-color: #f9ffe0;
+}
+
+/* Correct answer highlight */
+.answer-btn.correct {
+  background-color: #CCFF00;
+  border-color: #3a5a00;
+  color: #3a5a00;
+  font-weight: bold;
+}
+
+/* Wrong answer highlight */
+.answer-btn.wrong {
+  background-color: #ffe0e0;
+  border-color: #cc0000;
+  color: #cc0000;
+}
+
+/* Disable pointer events after an answer is chosen */
+.answer-btn:disabled {
+  cursor: default;
+}
+
+/* --- Main button (Start / Next / Restart) --- */
+.btn {
+  background-color: #CCFF00;
+  color: #3a5a00;
+  border: 2px solid #3a5a00;
+  border-radius: 10px;
+  padding: 14px 32px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background-color: #b8e600;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* --- Result screen --- */
+.score-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #3a5a00;
+  margin: 12px 0 8px;
+}
+
+.result-msg {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 28px;
+}
