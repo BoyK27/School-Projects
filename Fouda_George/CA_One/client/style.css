@@ -1,0 +1,161 @@
+* {
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+body {
+  background: #f4f4f9;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+.hidden {
+  display: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+input,
+textarea,
+button {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+button {
+  background: #1013d6;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+button:hover {
+  opacity: 0.9;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.del {
+  background: #db4a07;
+}
+
+.toggle-text {
+  text-align: center;
+  font-size: 0.9rem;
+}
+.toggle-text a {
+  color: #0b8000;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.note {
+  background: #fff;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.note h3 {
+  margin: 0 0 5px;
+}
+.note p {
+  margin: 0 0 10px;
+  color: #444;
+  white-space: pre-wrap;
+}
+
+/* ── Note list row (title only) ─────────────── */
+.note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 12px 15px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.note-title-link {
+  color: #222;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 1rem;
+  flex: 1;
+}
+.note-title-link:hover {
+  color: #008044;
+  text-decoration: underline;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions button {
+  padding: 5px 10px;
+  font-size: 0.85rem;
+}
+
+/* ── Note detail page (note.html) ───────────── */
+.back-link {
+  margin-bottom: 10px;
+}
+.back-link a {
+  color: #008080;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.back-link a:hover {
+  text-decoration: underline;
+}
+#note-view h1 {
+  margin: 0 0 15px;
+  font-size: 1.4rem;
+}
+#note-view p {
+  color: #333;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  margin: 0 0 15px;
+}
+#note-msg {
+  color: #c0392b;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+/* ── Status messages ─────────────────────────── */
+.msg {
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 5px;
+  margin: 0;
+}
+.msg.error {
+  background: #fdecea;
+  color: #c0392b;
+  border: 1px solid #f5c6c3;
+}
+.msg.info {
+  background: #e8f4f8;
+  color: #2980b9;
+}
+.loading,
+.empty {
+  color: #888;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 20px 0;
+}

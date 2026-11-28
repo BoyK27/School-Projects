@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Note</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+
+      <!-- Back link -->
+      <p class="back-link"><a href="index.html">&larr; Back to Notes</a></p>
+
+      <!-- Read view -->
+      <div id="note-view">
+        <h1 id="view-title">Loading…</h1>
+        <p id="view-content"></p>
+        <div class="actions" style="margin-top: 15px;">
+          <button id="edit-btn">Edit</button>
+          <button id="delete-btn" class="del">Delete</button>
+        </div>
+      </div>
+
+      <!-- Edit form (hidden by default) -->
+      <div id="edit-view" class="hidden">
+        <h2>Edit Note</h2>
+        <form id="edit-form">
+          <input type="text" id="edit-title" placeholder="Note title" required />
+          <textarea id="edit-content" placeholder="Write your note..." rows="6" required></textarea>
+          <div class="actions">
+            <button type="submit" id="save-btn">Save</button>
+            <button type="button" id="cancel-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <p id="note-msg"></p>
+
+    </div>
+    <script src="note.js"></script>
+  </body>
+</html>

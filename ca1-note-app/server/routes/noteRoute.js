@@ -1,6 +1,11 @@
 import express from "express";
-import jwt     from "jsonwebtoken";
-import { getAllNotes, createNote, updateNote, deleteNote } from "../controllers/notes.js";
+import jwt from "jsonwebtoken";
+import {
+  getAllNotes,
+  createNote,
+  updateNote,
+  deleteNote,
+} from "../controllers/notes.js";
 
 const router = express.Router();
 
@@ -20,9 +25,9 @@ const protect = (req, res, next) => {
 
 router.use(protect);
 
-router.get("/",        getAllNotes);
-router.post("/",       createNote);
-router.put("/:id",    updateNote);
+router.get("/", getAllNotes);
+router.post("/", createNote);
+router.put("/:id", updateNote);
 router.delete("/:id", deleteNote);
 
 export default router;
