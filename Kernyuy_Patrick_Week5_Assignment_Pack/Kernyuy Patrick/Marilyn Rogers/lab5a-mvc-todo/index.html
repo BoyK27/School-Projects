@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marilyn's Tasks</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 3rem auto; padding: 0 1rem; }
+    h1 { color: #234b6b; }
+    .entry { display: flex; gap: 8px; }
+    input { flex: 1; padding: 9px; }
+    button { padding: 8px 12px; cursor: pointer; }
+    li { padding: 8px 0; cursor: pointer; }
+    li.done { text-decoration: line-through; color: #888; }
+    .delete { margin-left: 10px; }
+    #count { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Marilyn's Tasks</h1>
+  <div class="entry">
+    <input id="todo-input" placeholder="Type a task and press Add">
+    <button id="add-btn">Add</button>
+  </div>
+  <ul id="list"></ul>
+  <button id="clear-btn">Clear completed</button>
+  <p id="count"></p>
+  <script type="module" src="controller.js"></script>
+</body>
+</html>

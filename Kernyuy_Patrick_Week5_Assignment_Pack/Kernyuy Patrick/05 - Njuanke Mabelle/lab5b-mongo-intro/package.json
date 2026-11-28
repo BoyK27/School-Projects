@@ -1,0 +1,15 @@
+{
+  "name": "njuanke-mabelle-lab5b-mongo-intro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lab 5B MongoDB introduction - Njuanke Mabelle",
+  "main": "test-connection.js",
+  "scripts": {
+    "test-connection": "node test-connection.js",
+    "add-students": "node add-students.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.9.5"
+  }
+}

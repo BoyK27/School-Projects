@@ -1,0 +1,10 @@
+{
+  "name": "lab5b-mongo-intro-riskatou",
+  "version": "1.0.0",
+  "description": "Lab 5B MongoDB Practice - Riskatou Djibril",
+  "main": "test-connection.js",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.5.0"
+  }
+}

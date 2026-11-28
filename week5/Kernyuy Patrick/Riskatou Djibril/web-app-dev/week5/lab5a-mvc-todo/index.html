@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo App - Riskatou Djibril</title>
+  <style>
+    body { font-family: sans-serif; max-width: 460px; margin: 2.5rem auto; background: #fafafa; }
+    li { padding: 5px 0; cursor: pointer; }
+    li.done { text-decoration: line-through; color: gray; }
+    .delete { margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Todo List</h1>
+  <input id="todo-input" placeholder="Enter a todo">
+  <button id="add-btn">Add</button>
+  <ul id="list"></ul>
+  <p id="count"></p>
+  <button id="clear-done-btn">Clear completed</button>
+  <script type="module" src="controller.js"></script>
+</body>
+</html>

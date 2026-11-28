@@ -1,391 +1,438 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal Info API</title>
-  <style>
-    /* ── Reset & base ─────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Info API</title>
+    <style>
+      /* ── Reset & base ─────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    body {
-      font-family: "Courier New", Courier, monospace;
-      background: #000;
-      color: #fff;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+      body {
+        font-family: "Courier New", Courier, monospace;
+        background: #f505e9;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
 
-    /* ── Header ──────────────────────────────────────── */
-    header {
-      border-bottom: 2px solid #fff;
-      padding: 1.5rem 2rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
+      /* ── Header ──────────────────────────────────────── */
+      header {
+        border-bottom: 2px solid #fff;
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
 
-    header h1 {
-      font-size: 1.4rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
+      header h1 {
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
 
-    header span {
-      font-size: 0.75rem;
-      border: 1px solid #fff;
-      padding: 0.2rem 0.6rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
+      header span {
+        font-size: 0.75rem;
+        border: 1px solid #fff;
+        padding: 0.2rem 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
 
-    /* ── Main layout ─────────────────────────────────── */
-    main {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-    }
+      /* ── Main layout ─────────────────────────────────── */
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
 
-    /* ── Panels ──────────────────────────────────────── */
-    section {
-      border-right: 1px solid #333;
-      border-bottom: 1px solid #333;
-      padding: 1.5rem;
-    }
+      /* ── Panels ──────────────────────────────────────── */
+      section {
+        border-right: 1px solid #f7f2f2;
+        border-bottom: 1px solid #f1eaea;
+        padding: 1.5rem;
+      }
 
-    section:nth-child(even) { border-right: none; }
+      section:nth-child(even) {
+        border-right: none;
+      }
 
-    section h2 {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: #888;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid #333;
-    }
+      section h2 {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: #f1eaea;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #333;
+      }
 
-    /* ── About card ──────────────────────────────────── */
-    .info-row {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.9rem;
-    }
+      /* ── About card ──────────────────────────────────── */
+      .info-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+      }
 
-    .info-row .label {
-      color: #888;
-      min-width: 80px;
-    }
+      .info-row .label {
+        color: #888;
+        min-width: 80px;
+      }
 
-    /* ── Skills list ─────────────────────────────────── */
-    #skills-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
+      /* ── Skills list ─────────────────────────────────── */
+      #skills-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
 
-    #skills-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.4rem 0.6rem;
-      border: 1px solid #333;
-      font-size: 0.85rem;
-    }
+      #skills-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.4rem 0.6rem;
+        border: 1px solid #333;
+        font-size: 0.85rem;
+      }
 
-    #skills-list li .level {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #aaa;
-      border: 1px solid #555;
-      padding: 0.1rem 0.4rem;
-    }
+      #skills-list li .level {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #aaa;
+        border: 1px solid #555;
+        padding: 0.1rem 0.4rem;
+      }
 
-    /* ── Search ──────────────────────────────────────── */
-    .search-bar {
-      display: flex;
-      gap: 0;
-      margin-bottom: 1rem;
-    }
+      /* ── Search ──────────────────────────────────────── */
+      .search-bar {
+        display: flex;
+        gap: 0;
+        margin-bottom: 1rem;
+      }
 
-    .search-bar input {
-      flex: 1;
-      background: #000;
-      border: 1px solid #fff;
-      color: #fff;
-      padding: 0.5rem 0.75rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      outline: none;
-    }
+      .search-bar input {
+        flex: 1;
+        background: #000;
+        border: 1px solid #fff;
+        color: #fff;
+        padding: 0.5rem 0.75rem;
+        font-family: inherit;
+        font-size: 0.85rem;
+        outline: none;
+      }
 
-    .search-bar input::placeholder { color: #555; }
+      .search-bar input::placeholder {
+        color: #555;
+      }
 
-    .search-bar button {
-      background: #fff;
-      color: #000;
-      border: 1px solid #fff;
-      padding: 0.5rem 1rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
+      .search-bar button {
+        background: #fff;
+        color: #000;
+        border: 1px solid #fff;
+        padding: 0.5rem 1rem;
+        font-family: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
 
-    .search-bar button:hover { background: #ccc; }
+      .search-bar button:hover {
+        background: #ccc;
+      }
 
-    #search-results { font-size: 0.85rem; }
+      #search-results {
+        font-size: 0.85rem;
+      }
 
-    .result-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 0.35rem 0.6rem;
-      border: 1px solid #333;
-      margin-bottom: 0.3rem;
-    }
+      .result-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid #333;
+        margin-bottom: 0.3rem;
+      }
 
-    /* ── Contact form ────────────────────────────────── */
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      margin-bottom: 0.8rem;
-    }
+      /* ── Contact form ────────────────────────────────── */
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        margin-bottom: 0.8rem;
+      }
 
-    .form-group label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #888;
-    }
+      .form-group label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #888;
+      }
 
-    .form-group input,
-    .form-group textarea {
-      background: #000;
-      border: 1px solid #555;
-      color: #fff;
-      padding: 0.5rem 0.75rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      outline: none;
-      resize: vertical;
-    }
+      .form-group input,
+      .form-group textarea {
+        background: #635858;
+        border: 1px solid #555;
+        color: #fff;
+        padding: 0.5rem 0.75rem;
+        font-family: inherit;
+        font-size: 0.85rem;
+        outline: none;
+        resize: vertical;
+      }
 
-    .form-group input:focus,
-    .form-group textarea:focus { border-color: #fff; }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-color: #fff;
+      }
 
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: #444; }
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: #444;
+      }
 
-    .btn-submit {
-      background: #fff;
-      color: #000;
-      border: none;
-      padding: 0.6rem 1.5rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-      width: 100%;
-    }
+      .btn-submit {
+        background: #fff;
+        color: #000;
+        border: none;
+        padding: 0.6rem 1.5rem;
+        font-family: inherit;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        width: 100%;
+      }
 
-    .btn-submit:hover { background: #ccc; }
+      .btn-submit:hover {
+        background: #ccc;
+      }
 
-    /* ── Status messages ─────────────────────────────── */
-    .status {
-      margin-top: 0.75rem;
-      font-size: 0.8rem;
-      padding: 0.5rem 0.75rem;
-      border: 1px solid #555;
-    }
+      /* ── Status messages ─────────────────────────────── */
+      .status {
+        margin-top: 0.75rem;
+        font-size: 0.8rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #555;
+      }
 
-    .status.ok { border-color: #fff; color: #fff; }
-    .status.err { border-color: #888; color: #888; }
+      .status.ok {
+        border-color: #fff;
+        color: #fff;
+      }
+      .status.err {
+        border-color: #888;
+        color: #888;
+      }
 
-    /* ── Footer ──────────────────────────────────────── */
-    footer {
-      border-top: 1px solid #333;
-      padding: 0.75rem 2rem;
-      font-size: 0.7rem;
-      color: #555;
-      display: flex;
-      justify-content: space-between;
-    }
+      /* ── Footer ──────────────────────────────────────── */
+      footer {
+        border-top: 1px solid #333;
+        padding: 0.75rem 2rem;
+        font-size: 0.7rem;
+        color: #555;
+        display: flex;
+        justify-content: space-between;
+      }
 
-    /* ── Responsive ──────────────────────────────────── */
-    @media (max-width: 700px) {
-      main { grid-template-columns: 1fr; }
-      section { border-right: none; }
-    }
-  </style>
-</head>
-<body>
+      /* ── Responsive ──────────────────────────────────── */
+      @media (max-width: 700px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        section {
+          border-right: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Riskatou Djibrilla</h1>
+      <span>Week 4</span>
+    </header>
 
-  <header>
-    <h1>Personal Info API</h1>
-    <span>Week 4</span>
-  </header>
+    <main>
+      <!-- About -->
+      <section>
+        <h2>About</h2>
+        <div id="about-content">Loading…</div>
+      </section>
 
-  <main>
+      <!-- Skills -->
+      <section>
+        <h2>Skills</h2>
+        <ul id="skills-list">
+          Loading…
+        </ul>
+      </section>
 
-    <!-- About -->
-    <section>
-      <h2>About</h2>
-      <div id="about-content">Loading…</div>
-    </section>
-
-    <!-- Skills -->
-    <section>
-      <h2>Skills</h2>
-      <ul id="skills-list">Loading…</ul>
-    </section>
-
-    <!-- Search -->
-    <section>
-      <h2>Search Skills</h2>
-      <div class="search-bar">
-        <input id="search-input" type="text" placeholder="e.g. CSS" />
-        <button id="search-btn">Go</button>
-      </div>
-      <div id="search-results"></div>
-    </section>
-
-    <!-- Contact -->
-    <section>
-      <h2>Contact</h2>
-      <form id="contact-form">
-        <div class="form-group">
-          <label for="c-name">Name</label>
-          <input id="c-name" type="text" placeholder="Your name" required />
+      <!-- Search -->
+      <section>
+        <h2>Search Skills</h2>
+        <div class="search-bar">
+          <input id="search-input" type="text" placeholder="e.g. CSS" />
+          <button id="search-btn">Go</button>
         </div>
-        <div class="form-group">
-          <label for="c-email">Email</label>
-          <input id="c-email" type="email" placeholder="you@example.com" required />
-        </div>
-        <div class="form-group">
-          <label for="c-msg">Message</label>
-          <textarea id="c-msg" rows="4" placeholder="Write something…" required></textarea>
-        </div>
-        <button class="btn-submit" type="submit">Send Message</button>
-        <div id="contact-status"></div>
-      </form>
-    </section>
+        <div id="search-results"></div>
+      </section>
 
-  </main>
+      <!-- Contact -->
+      <section>
+        <h2>Contact</h2>
+        <form id="contact-form">
+          <div class="form-group">
+            <label for="c-name">Name</label>
+            <input id="c-name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email</label>
+            <input
+              id="c-email"
+              type="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="c-msg">Message</label>
+            <textarea
+              id="c-msg"
+              rows="4"
+              placeholder="Write something…"
+              required
+            ></textarea>
+          </div>
+          <button class="btn-submit" type="submit">Send Message</button>
+          <div id="contact-status"></div>
+        </form>
+      </section>
+    </main>
 
-  <footer>
-    <span>Node.js &amp; Express — Personal Info API</span>
-    <span>localhost:3000</span>
-  </footer>
+    <footer>
+      <span>Node.js &amp; Express — Personal Info API</span>
+      <span>localhost:3000</span>
+    </footer>
 
-  <script>
-    // ── API base URL ──────────────────────────────────────────────────────────
-    // Always talk to the Express server on port 3000, regardless of which port
-    // this HTML file is served from (e.g. Live Server on 5500).
-    const API = "http://localhost:3000";
+    <script>
+      // ── API base URL ──────────────────────────────────────────────────────────
+      // Always talk to the Express server on port 3000, regardless of which port
+      // this HTML file is served from (e.g. Live Server on 5500).
+      const API = "http://localhost:3000";
 
-    // ── Load About ────────────────────────────────────────────────────────────
-    async function loadAbout() {
-      const res = await fetch(`${API}/about`);
-      const data = await res.json();
-      const el = document.getElementById("about-content");
-      el.innerHTML = `
+      // ── Load About ────────────────────────────────────────────────────────────
+      async function loadAbout() {
+        const res = await fetch(`${API}/about`);
+        const data = await res.json();
+        const el = document.getElementById("about-content");
+        el.innerHTML = `
         <div class="info-row"><span class="label">Name</span><span>${data.name}</span></div>
         <div class="info-row"><span class="label">Course</span><span>${data.course}</span></div>
-        <div class="info-row"><span class="label">Location</span><span>${data.location}</span></div>
         <div class="info-row"><span class="label">Bio</span><span>${data.bio}</span></div>
       `;
-    }
+      }
 
-    // ── Load Skills ───────────────────────────────────────────────────────────
-    async function loadSkills() {
-      const res = await fetch(`${API}/skills`);
-      const skills = await res.json();
-      const list = document.getElementById("skills-list");
-      list.innerHTML = skills
-        .map((s) => `
+      // ── Load Skills ───────────────────────────────────────────────────────────
+      async function loadSkills() {
+        const res = await fetch(`${API}/skills`);
+        const skills = await res.json();
+        const list = document.getElementById("skills-list");
+        list.innerHTML = skills
+          .map(
+            (s) => `
           <li>
             <span>${s.name}</span>
             <span class="level">${s.level}</span>
-          </li>`)
-        .join("");
-    }
-
-    // ── Search ────────────────────────────────────────────────────────────────
-    document.getElementById("search-btn").addEventListener("click", async () => {
-      const q = document.getElementById("search-input").value.trim();
-      const resultsEl = document.getElementById("search-results");
-
-      if (!q) {
-        resultsEl.innerHTML = `<div class="status err">Enter a search term first.</div>`;
-        return;
+          </li>`,
+          )
+          .join("");
       }
 
-      const res = await fetch(`${API}/search?q=${encodeURIComponent(q)}`);
-      const data = await res.json();
+      // ── Search ────────────────────────────────────────────────────────────────
+      document
+        .getElementById("search-btn")
+        .addEventListener("click", async () => {
+          const q = document.getElementById("search-input").value.trim();
+          const resultsEl = document.getElementById("search-results");
 
-      if (!res.ok) {
-        resultsEl.innerHTML = `<div class="status err">${data.error}</div>`;
-        return;
-      }
+          if (!q) {
+            resultsEl.innerHTML = `<div class="status err">Enter a search term first.</div>`;
+            return;
+          }
 
-      if (data.length === 0) {
-        resultsEl.innerHTML = `<div class="status err">No skills match "${q}".</div>`;
-        return;
-      }
+          const res = await fetch(`${API}/search?q=${encodeURIComponent(q)}`);
+          const data = await res.json();
 
-      resultsEl.innerHTML = data
-        .map((s) => `
+          if (!res.ok) {
+            resultsEl.innerHTML = `<div class="status err">${data.error}</div>`;
+            return;
+          }
+
+          if (data.length === 0) {
+            resultsEl.innerHTML = `<div class="status err">No skills match "${q}".</div>`;
+            return;
+          }
+
+          resultsEl.innerHTML = data
+            .map(
+              (s) => `
           <div class="result-item">
             <span>${s.name}</span>
             <span class="level">${s.level}</span>
-          </div>`)
-        .join("");
-    });
+          </div>`,
+            )
+            .join("");
+        });
 
-    // Allow pressing Enter in the search input
-    document.getElementById("search-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") document.getElementById("search-btn").click();
-    });
+      // Allow pressing Enter in the search input
+      document
+        .getElementById("search-input")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") document.getElementById("search-btn").click();
+        });
 
-    // ── Contact form ──────────────────────────────────────────────────────────
-    document.getElementById("contact-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const statusEl = document.getElementById("contact-status");
+      // ── Contact form ──────────────────────────────────────────────────────────
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const statusEl = document.getElementById("contact-status");
 
-      const body = {
-        name: document.getElementById("c-name").value.trim(),
-        email: document.getElementById("c-email").value.trim(),
-        message: document.getElementById("c-msg").value.trim(),
-      };
+          const body = {
+            name: document.getElementById("c-name").value.trim(),
+            email: document.getElementById("c-email").value.trim(),
+            message: document.getElementById("c-msg").value.trim(),
+          };
 
-      const res = await fetch(`${API}/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
+          const res = await fetch(`${API}/contact`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
 
-      const data = await res.json();
+          const data = await res.json();
 
-      if (res.ok) {
-        statusEl.innerHTML = `<div class="status ok">✓ ${data.message}</div>`;
-        e.target.reset();
-      } else {
-        statusEl.innerHTML = `<div class="status err">✗ ${data.error}</div>`;
-      }
-    });
+          if (res.ok) {
+            statusEl.innerHTML = `<div class="status ok">✓ ${data.message}</div>`;
+            e.target.reset();
+          } else {
+            statusEl.innerHTML = `<div class="status err">✗ ${data.error}</div>`;
+          }
+        });
 
-    // ── Init ──────────────────────────────────────────────────────────────────
-    loadAbout();
-    loadSkills();
-  </script>
-
-</body>
+      // ── Init ──────────────────────────────────────────────────────────────────
+      loadAbout();
+      loadSkills();
+    </script>
+  </body>
 </html>

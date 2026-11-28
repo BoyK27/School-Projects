@@ -3,10 +3,9 @@ const router = express.Router();
 
 router.get("/", (req, res) => {
   res.json({
-    name: "Glaine",
+    name: "Riskatou Djibrilla",
     course: "B-Tech Web Application Development",
-    bio: "A passionate developer learning to build full-stack web applications with Node.js and Express.",
-    location: "Cameroon",
+    bio: "learning to build full-stack web applications with Node.js and Express.",
   });
 });
 

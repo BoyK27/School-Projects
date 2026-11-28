@@ -1,0 +1,3 @@
+Lab 5B Step 6 Write-up - Kernyuy Patrick
+
+The age under 16 error and the missing name error are Mongoose ValidationErrors, while the duplicate email error (E11000) is a MongoDB duplicate key index error and not a ValidationError. This difference matters because an API should return 400 Bad Request for validation errors, whereas a duplicate key error should return 409 Conflict (or 400) so the client knows the record already exists.

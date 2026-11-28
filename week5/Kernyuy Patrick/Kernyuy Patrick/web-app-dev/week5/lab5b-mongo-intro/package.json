@@ -1,0 +1,10 @@
+{
+  "name": "lab5b-mongo-intro-patrick",
+  "version": "1.0.0",
+  "description": "Lab 5B First steps with MongoDB - Kernyuy Patrick",
+  "main": "test-connection.js",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.5.0"
+  }
+}
