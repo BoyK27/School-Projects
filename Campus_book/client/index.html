@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CampusBooks — an easy way for students to buy and sell second-hand textbooks on campus."
+    />
+    <title>CampusBooks — Books for your next chapter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Newsreader:ital,opsz,wght@0,6..72,500..600;1,6..72,500..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="CampusBooks home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 7v14" />
+            <path
+              d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+            />
+          </svg>
+        </span>
+        <span>Campus<span>Books</span></span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <a href="#browse">Browse books</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="button ghost" id="loginButton">
+          Log in
+        </button>
+        <button
+          type="button"
+          class="button primary compact"
+          id="sellButton"
+          aria-label="Sell a book"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </svg>
+          <span>Sell a book</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroHeading">
+        <div class="hero-copy">
+          <div class="hero-eyebrow-row">
+            <p class="eyebrow">Made for students, by students</p>
+          </div>
+          <h1 id="heroHeading">
+            Books for your<br /><em>next chapter. [KERNYUY PATRICK]</em>
+          </h1>
+          <p class="hero-text">
+            Buy and sell second-hand textbooks on campus. Save money, reduce
+            waste, and help another student get ahead.
+          </p>
+
+          <search class="hero-search-wrap">
+            <form class="hero-search" id="heroSearchForm" role="search">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <label class="visually-hidden" for="heroSearch"
+                >Search books by title, author, or subject</label
+              >
+              <input
+                id="heroSearch"
+                name="q"
+                type="search"
+                placeholder="Search by title, author, or subject"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+              <button
+                class="button primary"
+                type="submit"
+                id="heroSearchButton"
+              >
+                Search books
+              </button>
+            </form>
+          </search>
+
+          <div class="hero-proof">
+            <span class="avatars" aria-hidden="true">
+              <b>MA</b>
+              <b>TK</b>
+              <b>NS</b>
+            </span>
+            <span>
+              <strong>1,200+ students</strong>
+              <small>already trading on campus</small>
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="hero-art"
+          role="img"
+          aria-label="Illustration of three stacked textbooks with a Save up to 60% off campus store prices badge"
+        >
+          <div class="sun-shape" aria-hidden="true"></div>
+          <div class="book-stack" aria-hidden="true">
+            <div class="stack-book stack-green">
+              <span>Principles of</span>
+              <strong>Economics</strong>
+              <small>9TH EDITION</small>
+            </div>
+            <div class="stack-book stack-coral">
+              <span>Campbell</span>
+              <strong>BIOLOGY</strong>
+              <small>12TH EDITION</small>
+            </div>
+            <div class="stack-book stack-blue">
+              <span>Introduction to</span>
+              <strong>ALGORITHMS</strong>
+              <small>FOURTH EDITION</small>
+            </div>
+          </div>
+          <div class="price-note" aria-hidden="true">
+            <span>Save up to</span>
+            <strong>60%</strong>
+            <small>off campus store prices</small>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="browse-section"
+        id="browse"
+        aria-labelledby="browseHeading"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Fresh on the shelf</p>
+            <h2 id="browseHeading">Recently listed books</h2>
+          </div>
+          <p>
+            Discover textbooks listed by students near you. Meet on campus and
+            skip the shipping.
+          </p>
+        </div>
+
+        <search class="filter-shell">
+          <form class="filter-bar" id="filterForm" role="search">
+            <div class="inline-search">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <label class="visually-hidden" for="listSearch"
+                >Search listings</label
+              >
+              <input
+                id="listSearch"
+                name="search"
+                type="search"
+                placeholder="Search listings"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+            </div>
+
+            <div class="select-wrap">
+              <label class="visually-hidden" for="subjectFilter">Subject</label>
+              <select id="subjectFilter" name="subject">
+                <option value="All subjects">All subjects</option>
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Economics">Economics</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Psychology">Psychology</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <label class="visually-hidden" for="conditionFilter"
+                >Condition</label
+              >
+              <select id="conditionFilter" name="condition">
+                <option value="Any condition">Any condition</option>
+                <option value="Like new">Like new</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              class="filter-icon"
+              id="moreFiltersButton"
+              aria-label="More filters"
+              aria-expanded="false"
+              aria-controls="advancedFiltersPanel"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="21" x2="14" y1="4" y2="4" />
+                <line x1="10" x2="3" y1="4" y2="4" />
+                <line x1="21" x2="12" y1="12" y2="12" />
+                <line x1="8" x2="3" y1="12" y2="12" />
+                <line x1="21" x2="16" y1="20" y2="20" />
+                <line x1="12" x2="3" y1="20" y2="20" />
+                <line x1="14" x2="14" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="10" y2="14" />
+                <line x1="16" x2="16" y1="18" y2="22" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="advanced-filters" id="advancedFiltersPanel" hidden>
+            <div class="adv-field">
+              <label for="statusFilter">Availability</label>
+              <select id="statusFilter" name="status">
+                <option value="all">All listings</option>
+                <option value="available">Available only</option>
+                <option value="sold">Sold</option>
+              </select>
+            </div>
+            <div class="adv-field">
+              <label for="maxPriceFilter">Max price (FCFA)</label>
+              <input
+                id="maxPriceFilter"
+                name="maxPrice"
+                type="number"
+                min="1"
+                max="500000"
+                step="1"
+                inputmode="numeric"
+                placeholder="Any price"
+              />
+            </div>
+            <div class="adv-field">
+              <label for="sortFilter">Sort by</label>
+              <select id="sortFilter" name="sort">
+                <option value="newest">Recently added</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+              </select>
+            </div>
+            <div class="adv-actions">
+              <button
+                type="button"
+                class="button secondary"
+                id="resetAdvancedFilters"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </search>
+
+        <div class="results-meta">
+          <span id="resultCount" aria-live="polite">6 books</span>
+          <button type="button" id="savedFilter" aria-pressed="false">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+              />
+            </svg>
+            <span>Saved</span>
+            <b id="savedCount">1</b>
+          </button>
+        </div>
+
+        <div
+          class="loading-state"
+          id="loadingState"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <div class="skeleton-grid" aria-hidden="true">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+          <p class="visually-hidden">Loading books...</p>
+        </div>
+
+        <div class="error-state" id="errorState" role="alert" hidden>
+          <h3>Couldn't load listings</h3>
+          <p id="errorStateMessage">Unable to reach the server right now.</p>
+          <button type="button" class="button secondary" id="retryLoadButton">
+            Try again
+          </button>
+        </div>
+
+        <div class="book-grid" id="bookGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 7v14" />
+              <path
+                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+              />
+            </svg>
+          </span>
+          <h3>No books found</h3>
+          <p>Try changing your search or filters.</p>
+          <button type="button" class="button secondary" id="clearFilters">
+            Clear filters
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="how-section"
+        id="how-it-works"
+        aria-labelledby="howHeading"
+      >
+        <div class="how-copy">
+          <p class="eyebrow">Simple and local</p>
+          <h2 id="howHeading">From their shelf<br />to yours.</h2>
+          <p>
+            CampusBooks makes trading textbooks simple, safe, and affordable.
+          </p>
+        </div>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <div>
+              <h3>Find your book</h3>
+              <p>
+                Search by title, author, or subject and compare student prices.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span>02</span>
+            <div>
+              <h3>Message the seller</h3>
+              <p>Choose a convenient public meeting place right on campus.</p>
+            </div>
+          </article>
+          <article>
+            <span>03</span>
+            <div>
+              <h3>Meet and trade</h3>
+              <p>Check the book, make the exchange, and start studying.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="sell-banner" aria-labelledby="sellBannerHeading">
+        <div>
+          <p class="eyebrow">Clear your shelf</p>
+          <h2 id="sellBannerHeading">Finished with a textbook?</h2>
+          <p>Turn last semester's books into this semester's coffee money.</p>
+        </div>
+        <button type="button" class="button light" id="bannerSellButton">
+          <span>List your book</span>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#" aria-label="CampusBooks home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 7v14" />
+            <path
+              d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+            />
+          </svg>
+        </span>
+        <span>Campus<span>Books</span></span>
+      </a>
+      <p>A student marketplace for better access to education.</p>
+      <span>&copy; 2025 CampusBooks</span>
+    </footer>
+
+    <!-- Native modal dialog: Log in / Register -->
+    <dialog
+      class="modal"
+      id="loginDialog"
+      closedby="any"
+      aria-labelledby="loginTitle"
+    >
+      <form method="dialog" class="dialog-close-form">
+        <button
+          class="modal-close"
+          type="submit"
+          value="close"
+          aria-label="Close dialog"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="eyebrow" id="authEyebrow">Welcome back</p>
+      <h1 id="loginTitle" class="modal-heading">Log in to CampusBooks</h1>
+      <p class="modal-subtitle" id="authSubtitle">
+        Save books, contact sellers, and manage your listings.
+      </p>
+
+      <div class="auth-switch" role="group" aria-label="Authentication mode">
+        <button
+          type="button"
+          class="auth-tab is-active"
+          id="tabLogin"
+          aria-pressed="true"
+        >
+          Log in
+        </button>
+        <button
+          type="button"
+          class="auth-tab"
+          id="tabRegister"
+          aria-pressed="false"
+        >
+          Create account
+        </button>
+      </div>
+
+      <form id="loginForm" aria-labelledby="loginTitle" novalidate>
+        <div class="field" id="registerNameField" hidden>
+          <label for="authName"
+            >Full name <span class="req-mark" aria-hidden="true">*</span></label
+          >
+          <input
+            id="authName"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="e.g. Maya Lin"
+            minlength="2"
+            maxlength="80"
+            data-error="authNameError"
+            disabled
+          />
+          <div id="authNameError" class="error-msg">
+            Please enter your full name (at least 2 characters).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="authEmail"
+            >Email address
+            <span class="req-mark" aria-hidden="true">*</span></label
+          >
+          <input
+            id="authEmail"
+            name="email"
+            type="email"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="you@university.edu"
+            required
+            autofocus
+            data-error="authEmailError"
+          />
+          <div id="authEmailError" class="error-msg">
+            Please enter a valid email address (e.g. you@university.edu).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="authPassword"
+            >Password <span class="req-mark" aria-hidden="true">*</span></label
+          >
+          <span id="authPasswordHint" class="field-hint"
+            >At least 6 characters.</span
+          >
+          <div class="password-wrap">
+            <input
+              id="authPassword"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              minlength="6"
+              required
+              aria-describedby="authPasswordHint"
+              data-error="authPasswordError"
+            />
+            <button
+              type="button"
+              id="togglePasswordBtn"
+              class="password-toggle"
+              aria-pressed="false"
+              aria-label="Show password"
+              aria-describedby="togglePasswordWarning"
+            >
+              <svg
+                class="icon-eye"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"
+                />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg
+                class="icon-eye-off"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"
+                />
+                <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                <path
+                  d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"
+                />
+                <path d="m2 2 20 20" />
+              </svg>
+            </button>
+            <span id="togglePasswordWarning" class="visually-hidden"
+              >Warning: this will display your password on the screen.</span
+            >
+          </div>
+          <div id="authPasswordError" class="error-msg">
+            Please enter a password of at least 6 characters.
+          </div>
+        </div>
+
+        <div id="authFormError" class="form-alert" role="alert" hidden></div>
+        <button class="button primary full" type="submit" id="authSubmitBtn">
+          Log in
+        </button>
+      </form>
+
+      <small id="authFootnote"
+        >Connects to /api/auth when the server is running, or uses demo mode
+        locally.</small
+      >
+    </dialog>
+
+    <!-- Native modal dialog: List a textbook -->
+    <dialog
+      class="modal wide"
+      id="sellDialog"
+      closedby="any"
+      aria-labelledby="sellTitle"
+    >
+      <form method="dialog" class="dialog-close-form">
+        <button
+          class="modal-close"
+          type="submit"
+          value="close"
+          aria-label="Close dialog"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="eyebrow">New listing</p>
+      <h1 id="sellTitle" class="modal-heading">List a textbook</h1>
+      <p class="modal-subtitle">
+        Add a few details to help another student find your book.
+      </p>
+
+      <form
+        id="sellForm"
+        class="sell-form"
+        aria-labelledby="sellTitle"
+        novalidate
+      >
+        <div class="field span-two">
+          <label for="sellTitleInput"
+            >Book title
+            <span class="req-mark" aria-hidden="true">*</span></label
+          >
+          <input
+            id="sellTitleInput"
+            name="title"
+            type="text"
+            placeholder="e.g. Introduction to Algorithms"
+            required
+            minlength="2"
+            maxlength="140"
+            autofocus
+            data-error="sellTitleError"
+          />
+          <div id="sellTitleError" class="error-msg">
+            Please enter the book title (at least 2 characters).
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sellAuthorInput"
+            >Author <span class="req-mark" aria-hidden="true">*</span></label
+          >
+          <input
+            id="sellAuthorInput"
+            name="author"
+            type="text"
+            placeholder="Author's name"
+            required
+            minlength="2"
+            maxlength="100"
+            data-error="sellAuthorError"
+          />
+          <div id="sellAuthorError" class="error-msg">
+            Please enter the author's name.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sellCourseSelect"
+            >Subject <span class="req-mark" aria-hidden="true">*</span></label
+          >
+          <select
+            id="sellCourseSelect"
+            name="course"
+            required
+            data-error="sellCourseError"
+          >
+            <option value="Computer Science">Computer Science</option>
+            <option value="Biology">Biology</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Economics">Economics</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Psychology">Psychology</option>
+          </select>
+          <div id="sellCourseError" class="error-msg">
+            Please select a subject.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sellConditionSelect"
+            >Condition <span class="req-mark" aria-hidden="true">*</span></label
+          >
+          <select
+            id="sellConditionSelect"
+            name="condition"
+            required
+            data-error="sellConditionError"
+          >
+            <option value="Like new">Like new</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+          </select>
+          <div id="sellConditionError" class="error-msg">
+            Please select the book condition.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sellPriceInput"
+            >Price (FCFA) <span class="req-mark" aria-hidden="true">*</span></label
+          >
+          <input
+            id="sellPriceInput"
+            name="price"
+            type="number"
+            min="100"
+            max="500000"
+            step="1"
+            inputmode="numeric"
+            placeholder="8500"
+            required
+            data-error="sellPriceError"
+          />
+          <div id="sellPriceError" class="error-msg">
+            Please enter a price between 100 FCFA and 500,000 FCFA.
+          </div>
+        </div>
+
+        <div
+          id="sellFormError"
+          class="form-alert span-two"
+          role="alert"
+          hidden
+        ></div>
+        <button
+          class="button primary full span-two"
+          type="submit"
+          id="sellSubmitBtn"
+        >
+          Publish listing
+        </button>
+      </form>
+    </dialog>
+
+    <!-- Native modal dialog: Book details & campus meetup / status -->
+    <dialog
+      class="modal wide"
+      id="bookDetailDialog"
+      closedby="any"
+      aria-labelledby="detailTitle"
+    >
+      <form method="dialog" class="dialog-close-form">
+        <button
+          class="modal-close"
+          type="submit"
+          value="close"
+          aria-label="Close dialog"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </form>
+
+      <div class="detail-layout">
+        <div class="detail-cover-stage">
+          <div class="book-cover cover-navy" id="detailCover">
+            <span id="detailCoverAuthor">Cormen</span>
+            <strong id="detailCoverInitials">CLRS</strong>
+            <small id="detailCoverCourse">Computer Science</small>
+          </div>
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-badges">
+            <span class="condition" id="detailCondition">Like new</span>
+            <span class="status-badge" id="detailStatus">Available</span>
+          </div>
+          <h1 id="detailTitle" class="modal-heading">
+            Introduction to Algorithms
+          </h1>
+          <p class="detail-author" id="detailAuthor">By Thomas H. Cormen</p>
+
+          <div class="detail-price-row">
+            <strong id="detailPrice">12,000 FCFA</strong>
+            <s id="detailOriginal">25,000 FCFA</s>
+            <span class="detail-savings" id="detailSavings">52% off</span>
+          </div>
+
+          <div class="detail-seller">
+            <span class="seller-avatar" id="detailSellerAvatar">ML</span>
+            <div>
+              <strong id="detailSellerName">Maya L.</strong>
+              <small>Verified campus student &middot; Meet on campus</small>
+            </div>
+          </div>
+
+          <form id="messageSellerForm" class="detail-message-form" hidden>
+            <label for="meetupLocation"
+              >Suggest a campus spot &amp; message</label
+            >
+            <textarea
+              id="meetupLocation"
+              name="message"
+              rows="2"
+              placeholder="Hi! Could we meet near the main library tomorrow?"
+              required
+            ></textarea>
+            <div class="detail-inline-actions">
+              <button type="submit" class="button primary">Send message</button>
+              <button
+                type="button"
+                class="button secondary"
+                id="cancelMessageBtn"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+
+          <div class="detail-actions" id="detailActions">
+            <button type="button" class="button primary" id="detailMessageBtn">
+              Message seller
+            </button>
+            <button type="button" class="button secondary" id="detailSaveBtn">
+              Save
+            </button>
+            <button
+              type="button"
+              class="button secondary"
+              id="detailToggleSoldBtn"
+            >
+              Mark as sold
+            </button>
+            <button
+              type="button"
+              class="button danger-ghost"
+              id="detailDeleteBtn"
+            >
+              Delete
+            </button>
+          </div>
+          <div id="detailAlert" class="form-alert" role="alert" hidden></div>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+      <span></span>
+    </div>
+
+    <script type="module" src="./js/script.js"></script>
+  </body>
+</html>
